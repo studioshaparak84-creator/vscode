@@ -1,0 +1,19 @@
+name: run
+
+on:
+  push:
+    branches: ["main"]
+    
+
+job:
+ run:
+   runs-on: obuntu-latest
+   steps:
+     - uses: actions/chekout@v4
+     - uses: actions/setup-python@v5
+       with:
+         python-version:"3.11"
+     - uses:action/upload-artifac@v4 
+        with:
+          name: output
+          path: output/ 
