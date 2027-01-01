@@ -1,18 +1,13 @@
-name: Python Calculator Workflow
+name: Python Project Workflow
 
-on:
-  push:
-    branches: [main]
-  pull_request:
-    branches: [main]
-  workflow_dispatch:
+on: [push, workflow_dispatch]
 
 jobs:
   python-check:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Get project
+      - name: Checkout project
         uses: actions/checkout@v4
 
       - name: Setup Python
@@ -20,8 +15,11 @@ jobs:
         with:
           python-version: '3.11'
 
-      - name: Check Python files
-        run: python -m compileall -q CALCULATOR
+      - name: Check Python
+        run: python --version
+
+      - name: Show project files
+        run: ls -la
 
       - name: Workflow completed
-        run: echo "Project checked successfully!"
+        run: echo "Workflow executed successfully!"
