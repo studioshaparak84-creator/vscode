@@ -1,1 +1,25 @@
+name: Python Project Workflow
 
+on: [push, workflow_dispatch]
+
+jobs:
+  python-check:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Check Python
+        run: python --version
+
+      - name: Show project files
+        run: ls -la
+
+      - name: Workflow completed
+        run: echo "Workflow executed successfully!"
